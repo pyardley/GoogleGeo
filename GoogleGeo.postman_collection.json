@@ -1,0 +1,262 @@
+{
+  "info": {
+    "_postman_id": "9920e2ef-7e99-44bf-9108-e3afb0e1b2a8",
+    "name": "GoogleGeo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52874938",
+    "_collection_link": "https://go.postman.co/collection/52874938-9920e2ef-7e99-44bf-9108-e3afb0e1b2a8?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Places",
+      "item": [
+        {
+          "name": "SearchNearby",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Goog-API-Key",
+                "value": "{{APIKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Goog-FieldMask",
+                "value": "places.location,places.displayName",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"locationRestriction\": {\r\n    \"circle\": {\r\n      \"center\": {\r\n        \"latitude\": 51.5074,\r\n        \"longitude\": -0.1278\r\n      },\r\n      \"radius\": 25000.0\r\n    }\r\n  },\r\n  \"maxResultCount\": 20\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://places.googleapis.com/v1/places:searchNearby",
+              "protocol": "https",
+              "host": [
+                "places",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "places:searchNearby"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SearchText",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Goog-API-Key",
+                "value": "{{APIKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Goog-FieldMask",
+                "value": "places.location,places.displayName",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"textQuery\": \"MK5 6HX\",\r\n  \"maxResultCount\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://places.googleapis.com/v1/places:searchText",
+              "protocol": "https",
+              "host": [
+                "places",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "v1",
+                "places:searchText"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Routes",
+      "item": [
+        {
+          "name": "DriveTime",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Goog-Api-Key",
+                "value": "{{APIKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Goog-FieldMask",
+                "value": "routes.duration",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"origin\": {\r\n    \"location\": {\r\n      \"latLng\": {\r\n        \"latitude\": 52.025,\r\n        \"longitude\": -0.7584\r\n      }\r\n    }\r\n  },\r\n  \"destination\": {\r\n    \"location\": {\r\n      \"latLng\": {\r\n        \"latitude\": 51.5155,\r\n        \"longitude\": -0.1419\r\n      }\r\n    }\r\n  },\r\n  \"travelMode\": \"DRIVE\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://routes.googleapis.com/directions/v2:computeRoutes",
+              "protocol": "https",
+              "host": [
+                "routes",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "directions",
+                "v2:computeRoutes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PublicTransportTime",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Goog-Api-Key",
+                "value": "{{APIKey}}",
+                "type": "text"
+              },
+              {
+                "key": "X-Goog-FieldMask",
+                "value": "routes.duration",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"origin\": {\r\n    \"location\": {\r\n      \"latLng\": {\r\n        \"latitude\": 52.025,\r\n        \"longitude\": -0.7584\r\n      }\r\n    }\r\n  },\r\n  \"destination\": {\r\n    \"location\": {\r\n      \"latLng\": {\r\n        \"latitude\": 51.5155,\r\n        \"longitude\": -0.1419\r\n      }\r\n    }\r\n  },\r\n  \"travelMode\": \"TRANSIT\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://routes.googleapis.com/directions/v2:computeRoutes",
+              "protocol": "https",
+              "host": [
+                "routes",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "directions",
+                "v2:computeRoutes"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Geocoding",
+      "item": [
+        {
+          "name": "GeoCoding",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "https://maps.googleapis.com/maps/api/geocode/json?address=1600+Amphitheatre+Parkway,+Mountain+View,+CA&key={{APIKey}}",
+              "protocol": "https",
+              "host": [
+                "maps",
+                "googleapis",
+                "com"
+              ],
+              "path": [
+                "maps",
+                "api",
+                "geocode",
+                "json"
+              ],
+              "query": [
+                {
+                  "key": "address",
+                  "value": "1600+Amphitheatre+Parkway,+Mountain+View,+CA",
+                  "type": "text"
+                },
+                {
+                  "key": "key",
+                  "value": "{{APIKey}}",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "APIKey",
+      "value": "YOUR GOOGLE API KEY",
+      "description": "Google API Key"
+    }
+  ]
+}
